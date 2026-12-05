@@ -29,6 +29,30 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 
+
+def include_object(object, name, type_, reflected, compare_to):
+    if not alembic_helpers.include_object(object, name, type_, reflected, compare_to):
+        return False
+    
+    if getattr(object, "schema", None) in ["tiger", "tiger_data", "topology"]:
+        return False
+
+    tiger_tables = {
+        "addr", "addrfeat", "bg", "county", "county_lookup", "countysub_lookup",
+        "cousub", "direction_lookup", "edges", "faces", "featnames",
+        "geocode_settings", "geocode_settings_default", "layer",
+        "loader_lookuptables", "loader_platform", "loader_variables",
+        "pagc_gaz", "pagc_lex", "pagc_rules", "place", "place_lookup",
+        "secondary_unit_lookup", "state", "state_lookup", "street_type_lookup",
+        "tabblock", "tabblock20", "topology", "tract", "zcta5", "zip_lookup",
+        "zip_lookup_all", "zip_lookup_base", "zip_state", "zip_state_loc"
+    }
+    if type_ == "table" and name in tiger_tables:
+        return False
+
+    return True
+
+
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
 
@@ -47,7 +71,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        include_object=alembic_helpers.include_object,
+        include_object=include_object,
         process_revision_directives=alembic_helpers.writer,
         render_item=alembic_helpers.render_item,
     )
@@ -73,7 +97,7 @@ def run_migrations_online() -> None:
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
-            include_object=alembic_helpers.include_object,
+            include_object=include_object,
             process_revision_directives=alembic_helpers.writer,
             render_item=alembic_helpers.render_item,
         )
