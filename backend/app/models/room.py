@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, String, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
 from ..core.database import Base
 
@@ -12,3 +12,7 @@ class Room(Base):
     
     floor = relationship("Floor", back_populates="rooms")
     courses = relationship("Course", back_populates="room")
+
+    __table_args__ = (
+        UniqueConstraint("name", "floor_id", name="uq_room_name_floor"),
+    )

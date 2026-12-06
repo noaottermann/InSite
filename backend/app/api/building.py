@@ -16,6 +16,21 @@ def create_building(building: BuildingCreate, db: Session = Depends(get_db)):
     if not campus:
         raise HTTPException(status_code=404, detail="Campus introuvable")
 
+    existing_name = db.query(Building).filter(
+        Building.name == building.name,
+        Building.campus_id == building.campus_id
+    ).first()
+    if existing_name:
+        raise HTTPException(status_code=400, detail="Ce bâtiment existe déjà sur ce campus")
+
+    if building.code:
+        existing_code = db.query(Building).filter(
+            Building.code == building.code,
+            Building.campus_id == building.campus_id
+        ).first()
+        if existing_code:
+            raise HTTPException(status_code=400, detail="Ce code de bâtiment est déjà utilisé sur ce campus")
+
     poly = Polygon(building.coordinates[0])
     geom_wkb = from_shape(poly, srid=4326)
 

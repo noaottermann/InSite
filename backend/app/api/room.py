@@ -14,6 +14,13 @@ def create_room(room: RoomCreate, db: Session = Depends(get_db)):
     if not floor:
         raise HTTPException(status_code=404, detail="Étage introuvable")
 
+    existing_room = db.query(Room).filter(
+        Room.name == room.name,
+        Room.floor_id == room.floor_id
+    ).first()
+    if existing_room:
+        raise HTTPException(status_code=400, detail="Cette salle existe déjà à cet étage")
+
     db_room = Room(**room.model_dump())
     db.add(db_room)
     db.commit()

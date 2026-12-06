@@ -5,7 +5,7 @@ from ..core.database import Base
 class Campus(Base):
     __tablename__ = "campuses"
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, nullable=False)
+    name = Column(String, unique=True, nullable=False)
     city = Column(String, nullable=False)
     
     buildings = relationship("Building", back_populates="campus")

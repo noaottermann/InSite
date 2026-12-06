@@ -14,6 +14,14 @@ def create_floor(floor: FloorCreate, db: Session = Depends(get_db)):
     if not building:
         raise HTTPException(status_code=404, detail="Bâtiment introuvable")
 
+    existing_floor = db.query(Floor).filter(
+        Floor.level == floor.level,
+        Floor.building_id == floor.building_id
+    ).first()
+    if existing_floor:
+        raise HTTPException(status_code=400, detail="Cet étage existe déjà dans ce bâtiment")
+
+
     db_floor = Floor(**floor.model_dump())
     db.add(db_floor)
     db.commit()

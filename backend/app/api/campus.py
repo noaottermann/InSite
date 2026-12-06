@@ -10,6 +10,9 @@ router = APIRouter(prefix="/campuses", tags=["Campus"])
 
 @router.post("/", response_model=CampusResponse)
 def create_campus(campus: CampusCreate, db: Session = Depends(get_db)):
+    existing = db.query(Campus).filter(Campus.name == campus.name).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Ce campus existe déjà")
     db_campus = Campus(**campus.model_dump())
     db.add(db_campus)
     db.commit()
