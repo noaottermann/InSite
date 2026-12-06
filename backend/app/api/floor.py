@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.models import Floor, Building
 from app.schemas import FloorCreate, FloorResponse
 
-router = APIRouter(prefix="/floors", tags=["Étages"])
+router = APIRouter(prefix="/floors", tags=["Floors"])
 
 @router.post("/", response_model=FloorResponse)
 def create_floor(floor: FloorCreate, db: Session = Depends(get_db)):

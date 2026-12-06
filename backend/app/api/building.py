@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.models import Building, Campus
 from app.schemas import BuildingCreate, BuildingResponse
 
-router = APIRouter(prefix="/buildings", tags=["Bâtiments"])
+router = APIRouter(prefix="/buildings", tags=["Buildings"])
 
 @router.post("/", response_model=BuildingResponse)
 def create_building(building: BuildingCreate, db: Session = Depends(get_db)):

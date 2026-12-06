@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.models import Course, Room
 from app.schemas import CourseCreate, CourseResponse
 
-router = APIRouter(prefix="/courses", tags=["Cours"])
+router = APIRouter(prefix="/courses", tags=["Courses"])
 
 @router.post("/", response_model=CourseResponse)
 def create_course(course: CourseCreate, db: Session = Depends(get_db)):

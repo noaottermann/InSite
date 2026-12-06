@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.models import PointOfInterest
 from app.schemas import PointOfInterestCreate, PointOfInterestResponse
 
-router = APIRouter(prefix="/pois", tags=["Points d'Intérêt"])
+router = APIRouter(prefix="/pois", tags=["POIs"])
 
 @router.post("/", response_model=PointOfInterestResponse)
 def create_poi(poi: PointOfInterestCreate, db: Session = Depends(get_db)):

@@ -6,7 +6,7 @@ from app.core.database import get_db
 from app.models import Room, Floor
 from app.schemas import RoomCreate, RoomResponse
 
-router = APIRouter(prefix="/rooms", tags=["Salles"])
+router = APIRouter(prefix="/rooms", tags=["Rooms"])
 
 @router.post("/", response_model=RoomResponse)
 def create_room(room: RoomCreate, db: Session = Depends(get_db)):
