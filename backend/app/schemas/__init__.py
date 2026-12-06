@@ -1,15 +1,15 @@
 from .course import CourseBase, CourseCreate, CourseResponse
-from .room import RoomBase, RoomCreate, RoomResponse
-from .floor import FloorBase, FloorCreate, FloorResponse
+from .room import RoomBase, RoomCreate, RoomResponse, RoomDetailResponse
+from .floor import FloorBase, FloorCreate, FloorResponse, FloorDetailResponse
 from .building import BuildingBase, BuildingCreate, BuildingResponse
-from .campus import CampusBase, CampusCreate, CampusResponse
-from .poi import PointOfInterestBase, PointOfInterestCreate, PointOfInterestResponse
+from .campus import CampusBase, CampusCreate, CampusResponse, CampusDetailResponse
+from .poi import PointOfInterestBase, PointOfInterestCreate, PointOfInterestResponse, POICategory
 
 __all__ = [
     "CourseBase", "CourseCreate", "CourseResponse",
-    "RoomBase", "RoomCreate", "RoomResponse",
-    "FloorBase", "FloorCreate", "FloorResponse",
+    "RoomBase", "RoomCreate", "RoomResponse", "RoomDetailResponse",
+    "FloorBase", "FloorCreate", "FloorResponse", "FloorDetailResponse",
     "BuildingBase", "BuildingCreate", "BuildingResponse",
-    "CampusBase", "CampusCreate", "CampusResponse",
-    "PointOfInterestBase", "PointOfInterestCreate", "PointOfInterestResponse",
+    "CampusBase", "CampusCreate", "CampusResponse", "CampusDetailResponse",
+    "PointOfInterestBase", "PointOfInterestCreate", "PointOfInterestResponse", "POICategory"
 ]

@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from app.api import api_router
+from app.routers import api_router
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from .core.database import get_db
