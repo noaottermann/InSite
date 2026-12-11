@@ -19,15 +19,15 @@ class PointOfInterestRepository:
             query = query.filter(PointOfInterest.category == category)
         return query.order_by(PointOfInterest.name.asc()).all()
 
-    def get_by_id(self, poi_id: int) -> Optional[PointOfInterest]:
+    def get_by_id(self, point_of_interest_id: int) -> Optional[PointOfInterest]:
         return (
             self.db.query(PointOfInterest)
-            .filter(PointOfInterest.id == poi_id)
+            .filter(PointOfInterest.id == point_of_interest_id)
             .first()
         )
 
-    def create(self, poi: PointOfInterest) -> PointOfInterest:
-        self.db.add(poi)
+    def create(self, point_of_interest: PointOfInterest) -> PointOfInterest:
+        self.db.add(point_of_interest)
         self.db.commit()
-        self.db.refresh(poi)
-        return poi
+        self.db.refresh(point_of_interest)
+        return point_of_interest

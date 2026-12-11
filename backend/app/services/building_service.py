@@ -49,10 +49,9 @@ class BuildingService:
         poly = Polygon(building_data.coordinates[0])
         geom_wkb = from_shape(poly, srid=4326)
 
+        building_dict = building_data.model_dump(exclude={"geometry"})
         new_building = Building(
-            name=building_data.name,
-            code=building_data.code,
-            campus_id=building_data.campus_id,
+            **building_dict,
             geometry=geom_wkb
         )
         return self.building_repo.create(new_building)

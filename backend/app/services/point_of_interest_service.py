@@ -5,7 +5,7 @@ from geoalchemy2.shape import from_shape
 from shapely.geometry import Point
 
 from app.models import PointOfInterest
-from app.schemas import PointOfInterestCreate, POICategory
+from app.schemas import PointOfInterestCreate, PointOfInterestCategory
 from app.repositories.point_of_interest_repository import PointOfInterestRepository
 from app.repositories.campus_repository import CampusRepository
 from app.repositories.building_repository import BuildingRepository
@@ -13,39 +13,39 @@ from app.repositories.building_repository import BuildingRepository
 
 class PointOfInterestService:
     def __init__(self, db: Session):
-        self.poi_repo = PointOfInterestRepository(db)
+        self.point_of_interest_repository = PointOfInterestRepository(db)
         self.campus_repo = CampusRepository(db)
         self.building_repo = BuildingRepository(db)
 
-    def get_pois(
+    def get_points_of_interest(
         self,
         campus_id: Optional[int] = None,
-        category: Optional[POICategory] = None,
+        category: Optional[PointOfInterestCategory] = None,
     ) -> List[PointOfInterest]:
         category_value = category.value if category else None
-        return self.poi_repo.get_all(campus_id=campus_id, category=category_value)
+        return self.point_of_interest_repository.get_all(campus_id=campus_id, category=category_value)
 
-    def get_poi_by_id(self, poi_id: int) -> PointOfInterest:
-        poi = self.poi_repo.get_by_id(poi_id)
-        if not poi:
+    def get_point_of_interest_by_id(self, point_of_interest_id: int) -> PointOfInterest:
+        point_of_interest = self.point_of_interest_repository.get_by_id(point_of_interest_id)
+        if not point_of_interest:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Point d'intérêt introuvable",
             )
-        return poi
+        return point_of_interest
 
-    def create_poi(self, poi_data: PointOfInterestCreate) -> PointOfInterest:
-        campus = self.campus_repo.get_by_id(poi_data.campus_id)
+    def create_point_of_interest(self, point_of_interest_data: PointOfInterestCreate) -> PointOfInterest:
+        campus = self.campus_repo.get_by_id(point_of_interest_data.campus_id)
         if not campus:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Campus introuvable",
             )
 
-        if poi_data.building_id is not None:
+        if point_of_interest_data.building_id is not None:
             building = self.building_repo.get_by_id_and_campus(
-                building_id=poi_data.building_id,
-                campus_id=poi_data.campus_id,
+                building_id=point_of_interest_data.building_id,
+                campus_id=point_of_interest_data.campus_id,
             )
             if not building:
                 raise HTTPException(
@@ -53,9 +53,9 @@ class PointOfInterestService:
                     detail="Bâtiment introuvable ou n'appartenant pas au campus sélectionné",
                 )
 
-        point = Point(poi_data.longitude, poi_data.latitude)
+        point = Point(point_of_interest_data.longitude, point_of_interest_data.latitude)
         location_wkb = from_shape(point, srid=4326)
 
-        raw_data = poi_data.model_dump(exclude={"longitude", "latitude"})
-        new_poi = PointOfInterest(**raw_data, location=location_wkb)
-        return self.poi_repo.create(new_poi)
+        raw_data = point_of_interest_data.model_dump(exclude={"longitude", "latitude"})
+        new_point_of_interest = PointOfInterest(**raw_data, location=location_wkb)
+        return self.point_of_interest_repository.create(new_point_of_interest)

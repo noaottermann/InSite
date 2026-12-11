@@ -4,7 +4,7 @@ from typing import Optional, Any
 from geoalchemy2.shape import to_shape
 from shapely.geometry import mapping
 
-class POICategory(str, Enum):
+class PointOfInterestCategory(str, Enum):
     TOILET = "toilet"
     VENDING_MACHINE = "vending_machine"
     PRINTER = "printer"
@@ -16,7 +16,7 @@ class POICategory(str, Enum):
 
 class PointOfInterestBase(BaseModel):
     name: str = Field(..., min_length=1)
-    category: POICategory
+    category: PointOfInterestCategory
     campus_id: int = Field(..., gt=0)
     building_id: Optional[int] = Field(default=None, gt=0)
 

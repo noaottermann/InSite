@@ -34,9 +34,9 @@ class CampusService:
         point = Point(campus_data.center_coordinates)
         geom_wkb = from_shape(point, srid=4326)
 
+        campus_dict = campus_data.model_dump(exclude={"center"})
         new_campus = Campus(
-            name=campus_data.name,
-            city=campus_data.city,
+            **campus_dict,
             center=geom_wkb
         )
         return self.campus_repo.create(new_campus)
