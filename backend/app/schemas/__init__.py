@@ -3,7 +3,7 @@ from .room import RoomBase, RoomCreate, RoomResponse, RoomDetailResponse
 from .floor import FloorBase, FloorCreate, FloorResponse, FloorDetailResponse
 from .building import BuildingBase, BuildingCreate, BuildingResponse
 from .campus import CampusBase, CampusCreate, CampusResponse, CampusDetailResponse
-from .poi import PointOfInterestBase, PointOfInterestCreate, PointOfInterestResponse, POICategory
+from .point_of_interest import PointOfInterestBase, PointOfInterestCreate, PointOfInterestResponse, POICategory
 
 __all__ = [
     "CourseBase", "CourseCreate", "CourseResponse",

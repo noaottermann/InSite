@@ -2,7 +2,7 @@ from .campus import Campus
 from .building import Building
 from .floor import Floor
 from .room import Room
-from .poi import PointOfInterest
+from .point_of_interest import PointOfInterest
 from .course import Course
 
 __all__ = [
