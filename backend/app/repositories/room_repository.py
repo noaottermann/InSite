@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import select, exists
 from datetime import datetime
 from typing import List, Optional
 from app.models import Room, Building, Floor, Course
@@ -41,20 +41,17 @@ class RoomRepository:
         building_id: Optional[int] = None,
         min_capacity: Optional[int] = None,
     ) -> List[Room]:
-        busy_rooms_subquery = (
-            select(Course.room_id)
-            .where(
-                Course.room_id.is_not(None),
-                Course.start_time < end_time,
-                Course.end_time > start_time,
-            )
+        busy_exists = exists().where(
+            Course.room_id == Room.id,
+            Course.start_time < end_time,
+            Course.end_time > start_time,
         )
 
         stmt = (
             select(Room)
             .join(Room.floor)
             .join(Floor.building)
-            .where(Room.id.not_in(busy_rooms_subquery))
+            .where(~busy_exists)
         )
 
         if campus_id is not None:
