@@ -9,9 +9,9 @@ class BuildingBase(BaseModel):
     campus_id: int
 
 class BuildingCreate(BuildingBase):
-    coordinates: List[List[List[float]]]
+    geometry: List[List[List[float]]]
 
-    @field_validator("coordinates")
+    @field_validator("geometry")
     @classmethod
     def validate_polygon(cls, value: List[List[List[float]]]) -> List[List[List[float]]]:
         if not value or not value[0] or len(value[0]) < 4:

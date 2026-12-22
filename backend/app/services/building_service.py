@@ -46,7 +46,7 @@ class BuildingService:
                 detail="Ce code de bâtiment est déjà utilisé sur ce campus"
             )
 
-        poly = Polygon(building_data.coordinates[0])
+        poly = Polygon(building_data.geometry[0])
         geom_wkb = from_shape(poly, srid=4326)
 
         building_dict = building_data.model_dump(exclude={"geometry"})

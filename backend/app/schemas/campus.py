@@ -17,7 +17,7 @@ class CampusBase(BaseModel):
         return cleaned
 
 class CampusCreate(CampusBase):
-    center_coordinates: List[float] = Field(..., min_length=2, max_length=2)
+    center: List[float] = Field(..., min_length=2, max_length=2)
 
 class CampusResponse(CampusBase):
     id: int

@@ -31,7 +31,7 @@ class CampusService:
                 detail="Ce campus existe déjà"
             )
         
-        point = Point(campus_data.center_coordinates)
+        point = Point(campus_data.center)
         geom_wkb = from_shape(point, srid=4326)
 
         campus_dict = campus_data.model_dump(exclude={"center"})
