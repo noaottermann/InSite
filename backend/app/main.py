@@ -8,7 +8,7 @@ from .core.database import get_db
 app = FastAPI(
     title="API Insite",
     description="API pour l'application mobile InSite",
-    version="1.0.0"
+    version="1.0.1"
 )
 
 app.add_middleware(
